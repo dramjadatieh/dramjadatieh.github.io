@@ -3,7 +3,7 @@
 @font-face { font-family: "Tajawal"; src: url("fonts/Tajawal-Bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 
-:root {
+:root { color-scheme: only light;
   --navy: #0F2D4A; --gold: #D4AF37; --ivory: #F8F5EA; --beige: #E6E2D6;
   --muted: rgba(15, 45, 74, 0.78); --muted-dark: rgba(248, 245, 234, 0.78);
   --line-dark: rgba(248, 245, 234, 0.18);
@@ -134,3 +134,8 @@ footer a { color: var(--ivory); }
   .reel { min-height: 150px; }
 }
 html[lang="en"] .card .en { display: none; }
+
+/* Clinic location link under the hero buttons and in the footer */
+.maplink { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+.maplink .pin { width: 20px; height: 20px; color: var(--gold); flex: none; }
+footer .maplink { margin-top: 0; color: var(--ivory); }
