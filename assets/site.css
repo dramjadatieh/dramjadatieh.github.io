@@ -1,0 +1,136 @@
+/* Dr. Amjad Atieh website. Brand palette only: navy, gold, ivory, beige. Gold text only on navy. */
+@font-face { font-family: "Tajawal"; src: url("fonts/Tajawal-Medium.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("fonts/Tajawal-Bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --navy: #0F2D4A; --gold: #D4AF37; --ivory: #F8F5EA; --beige: #E6E2D6;
+  --muted: rgba(15, 45, 74, 0.78); --muted-dark: rgba(248, 245, 234, 0.78);
+  --line-dark: rgba(248, 245, 234, 0.18);
+  --r-md: 14px; --r-lg: 24px; --r-pill: 999px;
+  --shadow: 0 10px 30px rgba(15, 45, 74, 0.10);
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font-family: "Tajawal", "Inter", system-ui, sans-serif; color: var(--navy); background: var(--ivory);
+  line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; }
+html[lang="en"] body { font-family: "Inter", "Tajawal", system-ui, sans-serif; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.ltr { direction: ltr; unicode-bidi: isolate; font-family: "Inter", sans-serif; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+.eyebrow { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 10px; color: var(--muted); }
+.on-dark { background: var(--navy); color: var(--ivory); }
+.on-dark .eyebrow, .gold { color: var(--gold); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 14px; font-weight: 800; }
+h1 { font-size: clamp(34px, 6vw, 56px); }
+h2 { font-size: clamp(26px, 4vw, 38px); }
+h3 { font-size: 20px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 19px; color: var(--muted); }
+.on-dark .lead, .on-dark .muted { color: var(--muted-dark); }
+.muted { color: var(--muted); }
+/* Highlighted word on light backgrounds: navy text with a gold underline */
+.mark { background: linear-gradient(transparent 70%, rgba(212, 175, 55, .55) 70%); padding: 0 4px; }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 20; background: rgba(248, 245, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--beige); }
+.bar { display: flex; align-items: center; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; }
+.brand img { width: 34px; height: 30px; }
+nav { margin-inline-start: auto; display: flex; gap: 22px; }
+nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--muted); }
+nav a:hover { color: var(--navy); }
+.lang { border: 1px solid var(--beige); background: transparent; color: var(--navy); border-radius: var(--r-pill);
+  padding: 6px 14px; font: 600 13px "Inter", sans-serif; cursor: pointer; }
+@media (max-width: 820px) { nav { display: none; } .lang { margin-inline-start: auto; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
+  border-radius: var(--r-md); font: 700 17px/1 inherit; font-family: inherit; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--navy); color: var(--ivory); }
+.btn-accent { background: var(--gold); color: var(--navy); }
+.btn-secondary { background: transparent; color: var(--navy); border-color: var(--gold); }
+.on-dark .btn-secondary { color: var(--gold); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn .ico { width: 20px; height: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Icons from SVG files, coloured with currentColor */
+.ico { display: inline-block; width: 22px; height: 22px; background: currentColor; flex: none;
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.i-wa { --i: url("icons/whatsapp.svg"); } .i-ig { --i: url("icons/instagram.svg"); }
+.i-tt { --i: url("icons/tiktok.svg"); } .i-yt { --i: url("icons/youtube.svg"); }
+
+/* Hero */
+.hero { padding: 56px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--gold); border-radius: var(--r-pill);
+  padding: 6px 14px; font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.portrait { position: relative; justify-self: center; width: min(380px, 86vw); aspect-ratio: 1; border-radius: 50%;
+  background: var(--navy); padding: 14px; box-shadow: var(--shadow); }
+.portrait::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--gold); pointer-events: none; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: 50%; }
+@media (max-width: 820px) {
+  .hero { padding-top: 32px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .portrait { order: -1; width: min(240px, 64vw); }
+  .hero .text { text-align: center; } .hero .actions { justify-content: center; }
+}
+
+/* Cards and grids */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 28px; }
+.card { background: #fff0; border: 1px solid var(--beige); background-color: rgba(230, 226, 214, .35); border-radius: var(--r-lg); padding: 22px; }
+.card h3 { margin-bottom: 4px; }
+.card .en { font: 500 14px "Inter", sans-serif; color: var(--muted); direction: ltr; unicode-bidi: isolate; margin-bottom: 14px; display: block; }
+.card a.more { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); }
+.facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 24px; }
+.fact { border-inline-start: 3px solid var(--gold); padding: 6px 14px; }
+.fact b { display: block; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+/* Clinic band */
+.clinic .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+.clinic .place { font-size: 22px; font-weight: 800; }
+.clinic .box { border: 1px solid var(--line-dark); border-radius: var(--r-lg); padding: 24px; }
+@media (max-width: 820px) { .clinic .wrap { grid-template-columns: 1fr; } }
+
+/* Videos */
+.reel { display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: var(--navy); color: var(--ivory);
+  border-radius: var(--r-lg); padding: 22px; min-height: 190px; position: relative; overflow: hidden; }
+.reel .tag { color: var(--gold); font: 600 12px "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.reel h3 { font-size: 21px; }
+.reel .play { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 700; }
+.reel .play::before { content: ""; width: 0; height: 0; border-block: 7px solid transparent; border-left: 11px solid var(--gold); }
+.series { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.series span { border: 1px solid var(--gold); border-radius: var(--r-pill); padding: 6px 14px; font-weight: 700; font-size: 15px; }
+.socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.social { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+  border: 1px solid var(--beige); border-radius: var(--r-pill); padding: 10px 18px; background: rgba(230, 226, 214, .35); }
+
+/* Ask band */
+.ask { text-align: center; }
+.ask .actions { justify-content: center; }
+
+/* Footer */
+footer { background: var(--navy); color: var(--muted-dark); padding: 28px 0 96px; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+footer a { color: var(--ivory); }
+
+/* Floating WhatsApp */
+.fab { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--navy); color: var(--gold); display: grid; place-items: center; box-shadow: var(--shadow); border: 2px solid var(--gold); }
+.fab .ico { width: 28px; height: 28px; }
+
+/* Phones: services and subjects two per row, shorter video cards */
+@media (max-width: 560px) {
+  section { padding: 56px 0; }
+  .grid.two { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid.two .card { padding: 16px; }
+  .grid.two .card h3 { font-size: 17px; }
+  .grid.two .card .en { font-size: 12px; }
+  .reel { min-height: 150px; }
+}
+html[lang="en"] .card .en { display: none; }
