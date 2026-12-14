@@ -1,9 +1,13 @@
 // WhatsApp links with a ready message, and the Arabic / English switch.
 const WA = "971555850949";
-document.querySelectorAll("[data-wa]").forEach((a) => {
-  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
-  a.target = "_blank"; a.rel = "noopener";
-});
+function setWhatsApp(en) {
+  document.querySelectorAll("[data-wa]").forEach((a) => {
+    const msg = (en && a.dataset.waEn) || a.dataset.wa;
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    a.target = "_blank"; a.rel = "noopener";
+  });
+}
+setWhatsApp(false);
 
 const html = document.documentElement;
 const btn = document.querySelector(".lang");
@@ -15,6 +19,7 @@ function setLang(lang) {
     if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML;
     el.innerHTML = en ? el.dataset.en : el.dataset.ar;
   });
+  setWhatsApp(en);
   if (btn) btn.textContent = en ? "عربي" : "EN";
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
